@@ -6,9 +6,26 @@
 //
 
 #include <iostream>
-
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
 int main(int argc, const char * argv[]) {
-    // insert code here...
-    std::cout << "Hello, World!\n";
-    return EXIT_SUCCESS;
+    glfwInit();
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    
+    GLFWwindow* window  = glfwCreateWindow(1980, 1080, "window", NULL, NULL);
+    if(!window){
+        glfwTerminate();
+        return -1;
+    }
+    
+    glfwMakeContextCurrent(window);
+    if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)){
+        return -1;
+    }
+    while(!glfwWindowShouldClose(window)){
+        glfwPollEvents();
+        glfwSwapBuffers(window);
+    }
 }

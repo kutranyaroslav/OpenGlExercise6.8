@@ -6,6 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E0A6EC792F86B9A10001E412 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0A6EC782F86B9A10001E412 /* CoreVideo.framework */; };
+		E0A6EC7B2F86B9A90001E412 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0A6EC7A2F86B9A90001E412 /* IOKit.framework */; };
+		E0A6EC7D2F86B9B70001E412 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0A6EC7C2F86B9B70001E412 /* Cocoa.framework */; };
+		E0A6EC7F2F86B9EE0001E412 /* libglfw.3.4.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = E0A6EC7E2F86B9EE0001E412 /* libglfw.3.4.dylib */; };
+		E0A6EC812F86B9FB0001E412 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0A6EC802F86B9FB0001E412 /* OpenGL.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		E0A6EC652F86B8240001E412 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -20,6 +28,11 @@
 
 /* Begin PBXFileReference section */
 		E0A6EC672F86B8240001E412 /* LearnOpenGlExercise6.8 */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = LearnOpenGlExercise6.8; sourceTree = BUILT_PRODUCTS_DIR; };
+		E0A6EC782F86B9A10001E412 /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		E0A6EC7A2F86B9A90001E412 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		E0A6EC7C2F86B9B70001E412 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		E0A6EC7E2F86B9EE0001E412 /* libglfw.3.4.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libglfw.3.4.dylib; path = "../GLFW Deps/lib/libglfw.3.4.dylib"; sourceTree = "<group>"; };
+		E0A6EC802F86B9FB0001E412 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = System/Library/Frameworks/OpenGL.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -35,6 +48,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E0A6EC792F86B9A10001E412 /* CoreVideo.framework in Frameworks */,
+				E0A6EC7B2F86B9A90001E412 /* IOKit.framework in Frameworks */,
+				E0A6EC7D2F86B9B70001E412 /* Cocoa.framework in Frameworks */,
+				E0A6EC7F2F86B9EE0001E412 /* libglfw.3.4.dylib in Frameworks */,
+				E0A6EC812F86B9FB0001E412 /* OpenGL.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,6 +63,7 @@
 			isa = PBXGroup;
 			children = (
 				E0A6EC692F86B8240001E412 /* LearnOpenGlExercise6.8 */,
+				E0A6EC772F86B9A10001E412 /* Frameworks */,
 				E0A6EC682F86B8240001E412 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -55,6 +74,18 @@
 				E0A6EC672F86B8240001E412 /* LearnOpenGlExercise6.8 */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E0A6EC772F86B9A10001E412 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E0A6EC802F86B9FB0001E412 /* OpenGL.framework */,
+				E0A6EC7E2F86B9EE0001E412 /* libglfw.3.4.dylib */,
+				E0A6EC7C2F86B9B70001E412 /* Cocoa.framework */,
+				E0A6EC7A2F86B9A90001E412 /* IOKit.framework */,
+				E0A6EC782F86B9A10001E412 /* CoreVideo.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -244,7 +275,13 @@
 		E0A6EC6F2F86B8240001E412 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_STYLE = Manual;
+				HEADER_SEARCH_PATHS = (
+					"\"/Users/mariakutran/Desktop/GLFW Deps/Glad/include\"",
+					"\"/Users/mariakutran/Desktop/GLFW Deps/include\"",
+				);
+				LIBRARY_SEARCH_PATHS = "\"/Users/mariakutran/Desktop/GLFW Deps/lib\"";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -252,7 +289,13 @@
 		E0A6EC702F86B8240001E412 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_STYLE = Manual;
+				HEADER_SEARCH_PATHS = (
+					"\"/Users/mariakutran/Desktop/GLFW Deps/Glad/include\"",
+					"\"/Users/mariakutran/Desktop/GLFW Deps/include\"",
+				);
+				LIBRARY_SEARCH_PATHS = "\"/Users/mariakutran/Desktop/GLFW Deps/lib\"";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
